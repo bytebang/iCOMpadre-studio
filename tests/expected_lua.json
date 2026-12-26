@@ -1289,6 +1289,587 @@
    "code": "sendCommand({0x16, 0x22}, {0x01})\n",
    "uses": []
   },
+  "ic7110_announce": {
+   "code": "sendCommand({0x13, 0x00})\n",
+   "uses": []
+  },
+  "ic7110_equalize_vfo": {
+   "code": "sendCommand({0x07, 0xA0})\n",
+   "uses": []
+  },
+  "ic7110_exchange_vfo": {
+   "code": "sendCommand({0x07, 0xB0})\n",
+   "uses": []
+  },
+  "ic7110_get_af_level": {
+   "code": "icomReadPercent({0x14, 0x01})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7110_get_agc": {
+   "code": "icomName(icomQuery({0x16, 0x12}), {[1] = \"FAST\", [2] = \"MID\", [3] = \"SLOW\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_alc": {
+   "code": "icomMeter({0x15, 0x13}, {{0, 0}, {120, 100}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7110_get_attenuator": {
+   "code": "icomName(icomQuery({0x11}), {[0] = \"OFF\", [16] = \"10 dB\", [32] = \"20 dB\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_break_in": {
+   "code": "icomName(icomQuery({0x16, 0x47}), {[0] = \"OFF\", [1] = \"semi\", [2] = \"full\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_break_in_delay": {
+   "code": "icomReadLevel({0x14, 0x0F}, 2, 13)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadLevel",
+    "icomReadNumber"
+   ]
+  },
+  "ic7110_get_clock": {
+   "code": "icomClock({0x1A, 0x05, 0x01, 0x81}, {0x1A, 0x05, 0x01, 0x82}, \"time\")",
+   "uses": [
+    "icomClock",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_comp_level": {
+   "code": "icomReadLevel({0x14, 0x0E}, 0, 10)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadLevel",
+    "icomReadNumber"
+   ]
+  },
+  "ic7110_get_comp_meter": {
+   "code": "icomMeter({0x15, 0x14}, {{0, 0}, {130, 15}, {210, 30}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7110_get_cw_pitch": {
+   "code": "math.floor(300 + icomReadNumber({0x14, 0x09}) * 600 / 255 + 0.5)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber"
+   ]
+  },
+  "ic7110_get_digital_squelch": {
+   "code": "icomName(icomQuery({0x16, 0x5B}), {[0] = \"OFF\", [1] = \"DSQL\", [2] = \"CSQL\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_dsp_filter_type": {
+   "code": "icomName(icomQuery({0x16, 0x56}), {[0] = \"SHARP\", [1] = \"SOFT\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_dtcs_code": {
+   "code": "icomReadDtcs()",
+   "uses": [
+    "icomQuery",
+    "icomReadDtcs"
+   ]
+  },
+  "ic7110_get_gps_position": {
+   "code": "icomGpsValue(\"lat\")",
+   "uses": [
+    "icomGps",
+    "icomGpsValue",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_gps_time": {
+   "code": "icomGpsTime(\"text\")",
+   "uses": [
+    "icomGps",
+    "icomGpsTime",
+    "icomQuery",
+    "icomUnixTime"
+   ]
+  },
+  "ic7110_get_gps_tx_mode": {
+   "code": "icomName(icomQuery({0x16, 0x5C}), {[0] = \"OFF\", [1] = \"D-PRS\", [2] = \"NMEA\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_keying_speed": {
+   "code": "math.floor(6 + icomReadNumber({0x14, 0x0C}) * 42 / 255 + 0.5)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber"
+   ]
+  },
+  "ic7110_get_lcd_brightness": {
+   "code": "icomReadPercent({0x14, 0x19})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7110_get_level": {
+   "code": "icomReadPercent({0x14, 0x06})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7110_get_menu": {
+   "code": "icomReadNumber(icomMenuCmd(0))",
+   "uses": [
+    "bcdToNumber",
+    "icomMenuCmd",
+    "icomQuery",
+    "icomReadNumber",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_get_mic_gain": {
+   "code": "icomReadPercent({0x14, 0x0B})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7110_get_notch_width": {
+   "code": "icomName(icomQuery({0x16, 0x57}), {[0] = \"WIDE\", [1] = \"MID\", [2] = \"NAR\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_operating_frequency": {
+   "code": "icomReadFrequency()",
+   "uses": [
+    "frequencyAsNumber",
+    "icomQuery",
+    "icomReadFrequency"
+   ]
+  },
+  "ic7110_get_operating_mode": {
+   "code": "icomName(icomQuery({0x04}), {[0] = \"LSB\", [1] = \"USB\", [2] = \"AM\", [3] = \"CW\", [4] = \"RTTY\", [5] = \"FM\", [6] = \"WFM\", [7] = \"CW-R\", [8] = \"RTTY-R\", [23] = \"DV\"}, \"Unknown\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_power_output": {
+   "code": "icomMeter({0x15, 0x11}, {{0, 0}, {143, 50}, {213, 100}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7110_get_preamp": {
+   "code": "icomName(icomQuery({0x16, 0x02}), {[0] = \"OFF\", [1] = \"P.AMP1\", [2] = \"P.AMP2\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_rf_gain": {
+   "code": "icomReadPercent({0x14, 0x02})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7110_get_rf_power": {
+   "code": "icomReadPercent({0x14, 0x0A})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7110_get_s_meter": {
+   "code": "math.min(9, icomMeter({0x15, 0x02}, {{0, 0}, {120, 9}}))",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7110_get_squelch_level": {
+   "code": "icomReadPercent({0x14, 0x03})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7110_get_ssb_tx_bandwidth": {
+   "code": "icomName(icomQuery({0x16, 0x58}), {[0] = \"WIDE\", [1] = \"MID\", [2] = \"NAR\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_get_supply_current": {
+   "code": "icomMeter({0x15, 0x16}, {{0, 0}, {96, 10}, {241, 25}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7110_get_supply_voltage": {
+   "code": "icomMeter({0x15, 0x15}, {{0, 0}, {13, 10}, {241, 16}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7110_get_swr_meter_level": {
+   "code": "icomMeter({0x15, 0x12}, {{0, 1}, {48, 1.5}, {80, 2}, {120, 3}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7110_get_tone_function": {
+   "code": "icomName(icomQuery({0x16, 0x5D}), {[0] = \"OFF\", [1] = \"TONE\", [2] = \"TSQL\", [3] = \"DTCS\", [6] = \"DTCS(T)\", [7] = \"TONE(T)/DTCS(R)\", [8] = \"DTCS(T)/TSQL(R)\", [9] = \"TONE(T)/TSQL(R)\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7110_is_data_mode": {
+   "code": "icomReadByte({0x1A, 0x06}) ~= 0",
+   "uses": [
+    "icomQuery",
+    "icomReadByte"
+   ]
+  },
+  "ic7110_is_function_on": {
+   "code": "icomReadByte({0x16, 0x22}) ~= 0",
+   "uses": [
+    "icomQuery",
+    "icomReadByte"
+   ]
+  },
+  "ic7110_is_overflow": {
+   "code": "icomReadOn({0x15, 0x07})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7110_is_split": {
+   "code": "icomReadByte({0x0F}) == 1",
+   "uses": [
+    "icomQuery",
+    "icomReadByte"
+   ]
+  },
+  "ic7110_is_squelch_open": {
+   "code": "icomReadOn({0x15, 0x01})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7110_is_tone_squelch_open": {
+   "code": "icomReadOn({0x15, 0x05})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7110_is_transmitting": {
+   "code": "icomReadOn({0x1C, 0x00})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7110_locator": {
+   "code": "icomLocator(0, 0)",
+   "uses": [
+    "icomLocator"
+   ]
+  },
+  "ic7110_play_voice_memory": {
+   "code": "sendCommand({0x28, 0x00}, {0x01})\n",
+   "uses": []
+  },
+  "ic7110_scan": {
+   "code": "sendCommand({0x0E, 0x00})\n",
+   "uses": []
+  },
+  "ic7110_select_memory": {
+   "code": "sendCommand({0x08})\nsendCommand({0x08}, numberToBcd(0, 2))\n",
+   "uses": [
+    "numberToBcd"
+   ]
+  },
+  "ic7110_select_vfo": {
+   "code": "sendCommand({0x07, 0x00})\n",
+   "uses": []
+  },
+  "ic7110_send_cw": {
+   "code": "sendCommand({0x17}, icomTextBytes(''))\n",
+   "uses": [
+    "icomTextBytes"
+   ]
+  },
+  "ic7110_set_af_level": {
+   "code": "sendCommand({0x14, 0x01}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_agc": {
+   "code": "sendCommand({0x16, 0x12}, {0x01})\n",
+   "uses": []
+  },
+  "ic7110_set_attenuator": {
+   "code": "sendCommand({0x11}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_break_in": {
+   "code": "sendCommand({0x16, 0x47}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_break_in_delay": {
+   "code": "sendCommand({0x14, 0x0F}, icomLevel(0, 2, 13))\n",
+   "uses": [
+    "icomLevel",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_comp_level": {
+   "code": "sendCommand({0x14, 0x0E}, icomLevel(0, 0, 10))\n",
+   "uses": [
+    "icomLevel",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_csql_code": {
+   "code": "sendCommand({0x1B, 0x07}, numberToBcd(0, 1))\n",
+   "uses": [
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_cw_pitch": {
+   "code": "sendCommand({0x14, 0x09}, icomLevel(0, 300, 900))\n",
+   "uses": [
+    "icomLevel",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_data_mode": {
+   "code": "sendCommand({0x1A, 0x06}, {0x01, 0x01})\n",
+   "uses": []
+  },
+  "ic7110_set_digital_squelch": {
+   "code": "sendCommand({0x16, 0x5B}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_dsp_filter_type": {
+   "code": "sendCommand({0x16, 0x56}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_dtcs_code": {
+   "code": "sendCommand({0x1B, 0x02}, icomDtcsData(0, 0x00))\n",
+   "uses": [
+    "icomDtcsData"
+   ]
+  },
+  "ic7110_set_frequency": {
+   "code": "sendCommand({0x05}, frequencyToBcd(0 * 1, 5))\n",
+   "uses": [
+    "frequencyToBcd"
+   ]
+  },
+  "ic7110_set_gps_tx_mode": {
+   "code": "sendCommand({0x16, 0x5C}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_keying_speed": {
+   "code": "sendCommand({0x14, 0x0C}, icomWpm(0))\n",
+   "uses": [
+    "icomWpm",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_lcd_brightness": {
+   "code": "sendCommand({0x14, 0x19}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_level": {
+   "code": "sendCommand({0x14, 0x06}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_menu": {
+   "code": "sendCommand(icomMenuCmd(0), numberToBcd(0, 1))\n",
+   "uses": [
+    "icomMenuCmd",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_mic_gain": {
+   "code": "sendCommand({0x14, 0x0B}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_notch_width": {
+   "code": "sendCommand({0x16, 0x57}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_operating_mode": {
+   "code": "sendCommand({0x06}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_power": {
+   "code": "sendCommand({0x18, 0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_preamp": {
+   "code": "sendCommand({0x16, 0x02}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_rf_gain": {
+   "code": "sendCommand({0x14, 0x02}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_rf_power": {
+   "code": "sendCommand({0x14, 0x0A}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_rit": {
+   "code": "sendCommand({0x21, 0x01}, {0x01})\n",
+   "uses": []
+  },
+  "ic7110_set_rit_offset": {
+   "code": "sendCommand({0x21, 0x00}, icomRitData(0))\n",
+   "uses": [
+    "frequencyToBcd",
+    "icomRitData"
+   ]
+  },
+  "ic7110_set_split": {
+   "code": "sendCommand({0x0F, 0x01})\n",
+   "uses": []
+  },
+  "ic7110_set_squelch_level": {
+   "code": "sendCommand({0x14, 0x03}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_ssb_tx_bandwidth": {
+   "code": "sendCommand({0x16, 0x58}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_tone_frequency": {
+   "code": "sendCommand({0x1B, 0x00}, numberToBcd(math.floor(0 * 10 + 0.5), 3))\n",
+   "uses": [
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_tone_function": {
+   "code": "sendCommand({0x16, 0x5D}, {0x00})\n",
+   "uses": []
+  },
+  "ic7110_set_transmit": {
+   "code": "sendCommand({0x1C, 0x00}, {0x01})\n",
+   "uses": []
+  },
+  "ic7110_set_tsql_frequency": {
+   "code": "sendCommand({0x1B, 0x01}, numberToBcd(math.floor(0 * 10 + 0.5), 3))\n",
+   "uses": [
+    "numberToBcd"
+   ]
+  },
+  "ic7110_set_tuning_step": {
+   "code": "sendCommand({0x10, 0x00})\n",
+   "uses": []
+  },
+  "ic7110_switch_function": {
+   "code": "sendCommand({0x16, 0x22}, {0x01})\n",
+   "uses": []
+  },
   "ic718_equalize_vfo": {
    "code": "sendCommand({0x07, 0xA0})\n",
    "uses": []
@@ -3067,6 +3648,524 @@
    "uses": []
   },
   "ic7610_switch_function": {
+   "code": "sendCommand({0x16, 0x22}, {0x01})\n",
+   "uses": []
+  },
+  "ic7760_announce": {
+   "code": "sendCommand({0x13, 0x00})\n",
+   "uses": []
+  },
+  "ic7760_equalize_vfo": {
+   "code": "sendCommand({0x07, 0xB1})\n",
+   "uses": []
+  },
+  "ic7760_exchange_vfo": {
+   "code": "sendCommand({0x07, 0xB0})\n",
+   "uses": []
+  },
+  "ic7760_get_af_level": {
+   "code": "icomReadPercent({0x14, 0x01})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7760_get_agc": {
+   "code": "icomName(icomQuery({0x16, 0x12}), {[1] = \"FAST\", [2] = \"MID\", [3] = \"SLOW\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_alc": {
+   "code": "icomMeter({0x15, 0x13}, {{0, 0}, {120, 100}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7760_get_attenuator": {
+   "code": "icomName(icomQuery({0x11}), {[0] = \"OFF\", [3] = \"3 dB\", [6] = \"6 dB\", [9] = \"9 dB\", [18] = \"12 dB\", [21] = \"15 dB\", [24] = \"18 dB\", [33] = \"21 dB\", [36] = \"24 dB\", [39] = \"27 dB\", [48] = \"30 dB\", [51] = \"33 dB\", [54] = \"36 dB\", [57] = \"39 dB\", [66] = \"42 dB\", [69] = \"45 dB\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_break_in": {
+   "code": "icomName(icomQuery({0x16, 0x47}), {[0] = \"OFF\", [1] = \"semi\", [2] = \"full\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_break_in_delay": {
+   "code": "icomReadLevel({0x14, 0x0F}, 2, 13)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadLevel",
+    "icomReadNumber"
+   ]
+  },
+  "ic7760_get_clock": {
+   "code": "icomClock({0x1A, 0x05, 0x02, 0x00}, {0x1A, 0x05, 0x02, 0x01}, \"time\")",
+   "uses": [
+    "icomClock",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_comp_level": {
+   "code": "icomReadLevel({0x14, 0x0E}, 0, 10)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadLevel",
+    "icomReadNumber"
+   ]
+  },
+  "ic7760_get_comp_meter": {
+   "code": "icomMeter({0x15, 0x14}, {{0, 0}, {130, 15}, {241, 30}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7760_get_cw_pitch": {
+   "code": "math.floor(300 + icomReadNumber({0x14, 0x09}) * 600 / 255 + 0.5)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber"
+   ]
+  },
+  "ic7760_get_dsp_filter_type": {
+   "code": "icomName(icomQuery({0x16, 0x56}), {[0] = \"SHARP\", [1] = \"SOFT\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_keying_speed": {
+   "code": "math.floor(6 + icomReadNumber({0x14, 0x0C}) * 42 / 255 + 0.5)",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber"
+   ]
+  },
+  "ic7760_get_lcd_brightness": {
+   "code": "icomReadPercent({0x14, 0x19})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7760_get_level": {
+   "code": "icomReadPercent({0x14, 0x06})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7760_get_menu": {
+   "code": "icomReadNumber(icomMenuCmd(0))",
+   "uses": [
+    "bcdToNumber",
+    "icomMenuCmd",
+    "icomQuery",
+    "icomReadNumber",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_get_mic_gain": {
+   "code": "icomReadPercent({0x14, 0x0B})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7760_get_notch_width": {
+   "code": "icomName(icomQuery({0x16, 0x57}), {[0] = \"WIDE\", [1] = \"MID\", [2] = \"NAR\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_operating_frequency": {
+   "code": "icomReadFrequency()",
+   "uses": [
+    "frequencyAsNumber",
+    "icomQuery",
+    "icomReadFrequency"
+   ]
+  },
+  "ic7760_get_operating_mode": {
+   "code": "icomName(icomQuery({0x04}), {[0] = \"LSB\", [1] = \"USB\", [2] = \"AM\", [3] = \"CW\", [4] = \"RTTY\", [5] = \"FM\", [7] = \"CW-R\", [8] = \"RTTY-R\", [18] = \"PSK\", [19] = \"PSK-R\"}, \"Unknown\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_power_output": {
+   "code": "icomMeter({0x15, 0x11}, {{0, 0}, {143, 100}, {212, 200}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7760_get_preamp": {
+   "code": "icomName(icomQuery({0x16, 0x02}), {[0] = \"OFF\", [1] = \"P.AMP1\", [2] = \"P.AMP2\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_rf_gain": {
+   "code": "icomReadPercent({0x14, 0x02})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7760_get_rf_power": {
+   "code": "icomReadPercent({0x14, 0x0A})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7760_get_s_meter": {
+   "code": "math.min(9, icomMeter({0x15, 0x02}, {{0, 0}, {120, 9}}))",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7760_get_squelch_level": {
+   "code": "icomReadPercent({0x14, 0x03})",
+   "uses": [
+    "bcdToNumber",
+    "icomQuery",
+    "icomReadNumber",
+    "icomReadPercent"
+   ]
+  },
+  "ic7760_get_ssb_tx_bandwidth": {
+   "code": "icomName(icomQuery({0x16, 0x58}), {[0] = \"WIDE\", [1] = \"MID\", [2] = \"NAR\"}, \"\")",
+   "uses": [
+    "icomName",
+    "icomQuery"
+   ]
+  },
+  "ic7760_get_supply_current": {
+   "code": "icomMeter({0x15, 0x16}, {{0, 0}, {77, 5}, {165, 10}, {241, 15}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7760_get_supply_voltage": {
+   "code": "icomMeter({0x15, 0x15}, {{0, 0}, {151, 44}, {211, 52}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7760_get_swr_meter_level": {
+   "code": "icomMeter({0x15, 0x12}, {{0, 1}, {48, 1.5}, {80, 2}, {120, 3}})",
+   "uses": [
+    "bcdToNumber",
+    "icomMeter",
+    "icomQuery",
+    "icomReadNumber",
+    "icomScale"
+   ]
+  },
+  "ic7760_is_data_mode": {
+   "code": "icomReadByte({0x1A, 0x06}) ~= 0",
+   "uses": [
+    "icomQuery",
+    "icomReadByte"
+   ]
+  },
+  "ic7760_is_dualwatch": {
+   "code": "icomReadOn({0x07, 0xC2})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7760_is_function_on": {
+   "code": "icomReadByte({0x16, 0x22}) ~= 0",
+   "uses": [
+    "icomQuery",
+    "icomReadByte"
+   ]
+  },
+  "ic7760_is_overflow": {
+   "code": "icomReadOn({0x15, 0x07})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7760_is_split": {
+   "code": "icomReadByte({0x0F}) == 1",
+   "uses": [
+    "icomQuery",
+    "icomReadByte"
+   ]
+  },
+  "ic7760_is_squelch_open": {
+   "code": "icomReadOn({0x15, 0x01})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7760_is_tone_squelch_open": {
+   "code": "icomReadOn({0x15, 0x05})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7760_is_transmitting": {
+   "code": "icomReadOn({0x1C, 0x00})",
+   "uses": [
+    "icomQuery",
+    "icomReadByte",
+    "icomReadOn"
+   ]
+  },
+  "ic7760_play_voice_memory": {
+   "code": "sendCommand({0x28, 0x00}, {0x01})\n",
+   "uses": []
+  },
+  "ic7760_scan": {
+   "code": "sendCommand({0x0E, 0x00})\n",
+   "uses": []
+  },
+  "ic7760_select_memory": {
+   "code": "sendCommand({0x08})\nsendCommand({0x08}, numberToBcd(0, 2))\n",
+   "uses": [
+    "numberToBcd"
+   ]
+  },
+  "ic7760_select_vfo": {
+   "code": "sendCommand({0x07, 0xD0})\n",
+   "uses": []
+  },
+  "ic7760_send_cw": {
+   "code": "sendCommand({0x17}, icomTextBytes(''))\n",
+   "uses": [
+    "icomTextBytes"
+   ]
+  },
+  "ic7760_set_af_level": {
+   "code": "sendCommand({0x14, 0x01}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_agc": {
+   "code": "sendCommand({0x16, 0x12}, {0x01})\n",
+   "uses": []
+  },
+  "ic7760_set_attenuator": {
+   "code": "sendCommand({0x11}, {0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_break_in": {
+   "code": "sendCommand({0x16, 0x47}, {0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_break_in_delay": {
+   "code": "sendCommand({0x14, 0x0F}, icomLevel(0, 2, 13))\n",
+   "uses": [
+    "icomLevel",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_comp_level": {
+   "code": "sendCommand({0x14, 0x0E}, icomLevel(0, 0, 10))\n",
+   "uses": [
+    "icomLevel",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_cw_pitch": {
+   "code": "sendCommand({0x14, 0x09}, icomLevel(0, 300, 900))\n",
+   "uses": [
+    "icomLevel",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_data_mode": {
+   "code": "sendCommand({0x1A, 0x06}, {0x01, 0x01})\n",
+   "uses": []
+  },
+  "ic7760_set_dsp_filter_type": {
+   "code": "sendCommand({0x16, 0x56}, {0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_dualwatch": {
+   "code": "sendCommand({0x07, 0xC1})\n",
+   "uses": []
+  },
+  "ic7760_set_frequency": {
+   "code": "sendCommand({0x05}, frequencyToBcd(0 * 1, 5))\n",
+   "uses": [
+    "frequencyToBcd"
+   ]
+  },
+  "ic7760_set_keying_speed": {
+   "code": "sendCommand({0x14, 0x0C}, icomWpm(0))\n",
+   "uses": [
+    "icomWpm",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_lcd_brightness": {
+   "code": "sendCommand({0x14, 0x19}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_level": {
+   "code": "sendCommand({0x14, 0x06}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_menu": {
+   "code": "sendCommand(icomMenuCmd(0), numberToBcd(0, 1))\n",
+   "uses": [
+    "icomMenuCmd",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_mic_gain": {
+   "code": "sendCommand({0x14, 0x0B}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_notch_width": {
+   "code": "sendCommand({0x16, 0x57}, {0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_operating_mode": {
+   "code": "sendCommand({0x06}, {0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_power": {
+   "code": "sendCommand({0x18, 0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_preamp": {
+   "code": "sendCommand({0x16, 0x02}, {0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_rf_gain": {
+   "code": "sendCommand({0x14, 0x02}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_rf_power": {
+   "code": "sendCommand({0x14, 0x0A}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_rit": {
+   "code": "sendCommand({0x21, 0x01}, {0x01})\n",
+   "uses": []
+  },
+  "ic7760_set_rit_offset": {
+   "code": "sendCommand({0x21, 0x00}, icomRitData(0))\n",
+   "uses": [
+    "frequencyToBcd",
+    "icomRitData"
+   ]
+  },
+  "ic7760_set_split": {
+   "code": "sendCommand({0x0F, 0x01})\n",
+   "uses": []
+  },
+  "ic7760_set_squelch_level": {
+   "code": "sendCommand({0x14, 0x03}, icomPercent(0))\n",
+   "uses": [
+    "icomPercent",
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_ssb_tx_bandwidth": {
+   "code": "sendCommand({0x16, 0x58}, {0x00})\n",
+   "uses": []
+  },
+  "ic7760_set_tone_frequency": {
+   "code": "sendCommand({0x1B, 0x00}, numberToBcd(math.floor(0 * 10 + 0.5), 3))\n",
+   "uses": [
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_transmit": {
+   "code": "sendCommand({0x1C, 0x00}, {0x01})\n",
+   "uses": []
+  },
+  "ic7760_set_tsql_frequency": {
+   "code": "sendCommand({0x1B, 0x01}, numberToBcd(math.floor(0 * 10 + 0.5), 3))\n",
+   "uses": [
+    "numberToBcd"
+   ]
+  },
+  "ic7760_set_tuning_step": {
+   "code": "sendCommand({0x10, 0x00})\n",
+   "uses": []
+  },
+  "ic7760_switch_function": {
    "code": "sendCommand({0x16, 0x22}, {0x01})\n",
    "uses": []
   },

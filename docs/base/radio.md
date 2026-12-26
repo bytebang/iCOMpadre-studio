@@ -13,7 +13,9 @@ The radios which have their own category in the toolbox, with their default CI-V
 | [IC-7300](../radio/ic7300.md) | 94h | cable |
 | [IC-7300MK2](../radio/ic7300mk2.md) | B6h | cable |
 | [IC-7100](../radio/ic7100.md) | 88h | cable |
+| [IC-7110](../radio/ic7110.md) | BAh | cable, or Bluetooth (not tested yet) |
 | [IC-7610](../radio/ic7610.md) | 98h | cable |
+| [IC-7760](../radio/ic7760.md) | B2h | cable |
 | [IC-7851](../radio/ic7851.md) | 8Eh | cable |
 | [IC-9700](../radio/ic9700.md) | A2h | cable |
 | [IC-718](../radio/ic718.md) | 5Eh | cable |
@@ -30,7 +32,7 @@ Other Icom radios can be used with [Connect to CI-V address](#connect_address) a
 Selects the radio iCOMpadre talks to, and how it is connected:
 
 * **Bluetooth** for the IC-705, which has no REMOTE jack. This is what iCOMpadre does if there is no *Connect* block.
-* **cable** for all other radios: connect the REMOTE jack of the radio to iCOMpadre with a mono cable (see [Radios](/docs/radios.md)). Choose the baud rate which is set as *CI-V Baud Rate* in the menu of the radio, or set the radio to *Auto*.
+* **cable** for all other radios (the IC-7110 should work with both, but this has not been tested yet): connect the REMOTE jack of the radio to iCOMpadre with a mono cable (see [Radios](/docs/radios.md)). Choose the baud rate which is set as *CI-V Baud Rate* in the menu of the radio, or set the radio to *Auto*.
 
 The block uses the default CI-V address of the radio, e.g. 94h for the IC-7300. Put it into [OnStartup](program.md#onstartup), so it is executed before iCOMpadre talks to the radio.
 

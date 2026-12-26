@@ -26,7 +26,7 @@ sdcard/
     ├── radio/
     │   ├── icom.js       Icom.radio(): creates the blocks of a radio from a description of its CI-V commands
     │   ├── radios.js     the list of the radios, in the order of the toolbox (the only place where they are listed)
-    │   └── ic705.js ...  descriptions of the IC-705, IC-7300, IC-7300MK2, IC-7100, IC-7610, IC-7851, IC-9700, IC-718, IC-78, IC-2730 and IC-A120E
+    │   └── ic705.js ...  descriptions of the IC-705, IC-7300, IC-7300MK2, IC-7100, IC-7110, IC-7610, IC-7760, IC-7851, IC-9700, IC-718, IC-78, IC-2730 and IC-A120E
     ├── studio.css
     ├── filesaver.js      download of files (export)
     ├── img/              toolbar icons
