@@ -29,17 +29,17 @@ Both ZIP files contain an outer `studio/` folder. Where you extract that folder 
 
 For development details and instructions on adding radio support, see [DEVELOPING.md](DEVELOPING.md).
 
-# license 
+# license
 
-This software is dual licensed:
+The source code is public, but iCOMpadre Studio is not open source. The [license](./sdcard/LICENSE.txt) in short:
 
-AGPLv3 for private use:
-- You may use, copy, modify, and distribute this software under the terms of the Affero General Public License Version 3 (AGPLv3). The AGPLv3 requires that modified code, when provided over a network, be released under the AGPLv3 as well. For more information, see the [AGPLv3 license file](./sdcard/LICENSE-AGPLv3.txt).
+- **With an iCOMpadre** you may use the studio without a time limit. It is included in the price of the device.
+- **Without a device** you may try it free of charge.
+- **New blocks are welcome:** you may change the studio and share your changes privately, e.g. in your radio club. To make them available to everybody, send them as a pull request, so they become part of the studio.
+- **Companies need a commercial license** to connect iCOMpadre with their own software or products by using the studio. Lua programs written by hand do not need one. The license is also needed to build the studio into other products, to offer it for other devices or to sell it. Please contact me.
+- **Your programs belong to you**, including the Lua code which the studio creates for them.
 
-Proprietary license for commercial use:
-- A separate proprietary license is available for commercial use of this software. The proprietary license grants you additional rights and restrictions beyond the provisions of the AGPLv3. Please contact us for information on commercial licensing.
-
-If you use, copy, modify, or distribute this software, you must comply with the respective license terms. Please refer to the specific license files for more information.
+Blockly and FileSaver.js have [their own licenses](./sdcard/LICENSES-THIRD-PARTY.txt). Version 1.0.0 was published under the AGPLv3 and stays available under it.
 
 
 # fine print

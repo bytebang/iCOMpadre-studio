@@ -21,6 +21,10 @@ jobs:
       - name: Install MkDocs
         run: pip install mkdocs mkdocs-awesome-pages-plugin pymdown-extensions
 
+      # GitHub shows the one in the root, the other one is on the SD card
+      - name: Both copies of the license are the same
+        run: cmp LICENSE sdcard/LICENSE.txt
+
       - name: Assemble the Studio files and build its help
         run: |
           mkdir -p package/studio

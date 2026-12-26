@@ -1,0 +1,216 @@
+iCOMpadre Studio - Lizenz / License
+
+Copyright (c) 2023-2026 Günther Hutter, OE6GUE
+
+The English version follows below. The German version is binding.
+
+======================================================================
+DEUTSCH
+======================================================================
+
+1. Begriffe
+
+"Studio" ist die Software iCOMpadre Studio mit ihrer Dokumentation.
+"iCOMpadre" ist ein Gerät, das der Rechteinhaber oder ein von ihm
+beauftragter Händler unter diesem Namen in Verkehr gebracht hat.
+"Eigene Programme" sind Programme und Projekte, die Sie mit dem Studio
+erstellen.
+
+2. Nutzung mit iCOMpadre
+
+Mit dem Kauf eines iCOMpadre ist das Recht bezahlt, das Studio für dieses
+Gerät zu nutzen, zeitlich unbegrenzt und auf beliebig vielen Computern.
+Berufliche Nutzung ist erlaubt, soweit nicht Punkt 6 eine kommerzielle
+Lizenz verlangt. Das gilt auch für neue Versionen des Studios,
+die unter dieser Lizenz veröffentlicht werden. Ein Anspruch auf neue
+Versionen besteht nicht. Wird das Gerät weitergegeben, geht dieses Recht
+auf den neuen Besitzer über.
+
+3. Ausprobieren ohne iCOMpadre
+
+Sie dürfen das Studio ohne Gerät kostenlos ausprobieren, um es
+kennenzulernen, auch in der Online-Version des Rechteinhabers.
+
+4. Kopieren, Ändern und neue Blöcke
+
+Sie dürfen das Studio für die Nutzung nach Punkt 2 und 3 kopieren, ändern
+und um eigene Blöcke und Funkgeräte erweitern.
+
+Unveränderte Kopien dürfen Sie kostenlos an andere Besitzer eines
+iCOMpadre weitergeben, wenn diese Lizenz beiliegt.
+
+Geänderte Versionen und neue Blöcke dürfen Sie
+ a) in Ihrem privaten Umfeld (Familie, Freunde, Mitglieder Ihres
+    Funkclubs) kostenlos weitergeben, aber nicht öffentlich anbieten,
+ b) dem Rechteinhaber als Beitrag nach Punkt 5 übermitteln. Dafür dürfen
+    Sie auch eine öffentliche Kopie (Fork) auf GitHub anlegen.
+Jede andere Weitergabe oder Veröffentlichung braucht die schriftliche
+Zustimmung des Rechteinhabers.
+
+5. Beiträge
+
+Wenn Sie dem Rechteinhaber Blöcke oder andere Änderungen zur Aufnahme in
+das Studio übermitteln, bleiben Sie deren Urheber. Sie räumen dem
+Rechteinhaber daran das nicht ausschließliche, kostenlose, weltweite,
+zeitlich unbegrenzte, übertragbare und unterlizenzierbare Recht ein, sie
+in jeder Form zu nutzen, zu ändern, zu veröffentlichen und zu verkaufen,
+auch unter anderen Lizenzen. Sie bestätigen, dass Sie dazu berechtigt
+sind. Ein Anspruch auf Aufnahme in das Studio besteht nicht.
+
+6. Kommerzielle Lizenz
+
+Eine kommerzielle Lizenz des Rechteinhabers brauchen
+ a) Unternehmen und andere Organisationen, die mit dem Studio eine
+    Verbindung zwischen iCOMpadre und ihrer eigenen Software oder ihren
+    eigenen Produkten herstellen, auch wenn dies nur intern geschieht,
+ b) alle, die das Studio, Teile davon oder geänderte Versionen in andere
+    Produkte oder Dienste einbauen oder mit ihnen ausliefern,
+ c) alle, die das Studio für andere Geräte als iCOMpadre anbieten oder
+    dafür anpassen,
+ d) alle, die das Studio verkaufen, vermieten oder sonst gegen Entgelt
+    anbieten.
+Eigene Software ist Software, die das Unternehmen selbst entwickelt oder
+für sich entwickeln lässt. Private Nutzer und Funkclubs brauchen für die
+Verbindung mit eigener Software keine kommerzielle Lizenz. Programme für
+iCOMpadre, die ohne das Studio geschrieben werden, brauchen ebenfalls
+keine, auch nicht in Unternehmen. Der Weiterverkauf eines iCOMpadre mit
+seiner SD-Karte bleibt erlaubt.
+
+7. Eigene Programme
+
+Eigene Programme gehören Ihnen. Sie dürfen sie nutzen, weitergeben und
+verkaufen. Das gilt auch für den Lua-Code, den das Studio in Ihre
+Programme einfügt. Punkt 6 a) bleibt davon unberührt.
+
+8. Software von Dritten
+
+Für Bestandteile von Dritten gelten deren eigene Lizenzen, siehe
+LICENSES-THIRD-PARTY.txt. Diese Lizenz schränkt die Rechte daraus nicht
+ein.
+
+9. Ende der Lizenz
+
+Bei einem Verstoß gegen diese Lizenz enden Ihre Rechte, wenn Sie ihn
+nicht innerhalb von 30 Tagen nach einem Hinweis beheben. Eigene
+Programme sind davon nicht betroffen.
+
+10. Gewährleistung und Haftung
+
+Soweit das Studio kostenlos überlassen wird, erfolgt das ohne
+Gewährleistung. Das Studio kann Funkgeräte steuern. Sie sind dafür
+verantwortlich, Ihre Programme zu prüfen und die Vorschriften für den
+Funkbetrieb einzuhalten. Die Haftung für leichte Fahrlässigkeit ist
+ausgeschlossen, ausgenommen bei Personenschäden. Zwingende gesetzliche
+Rechte, vor allem die von Verbrauchern beim Kauf eines iCOMpadre,
+bleiben unberührt.
+
+11. Recht
+
+Es gilt österreichisches Recht ohne das UN-Kaufrecht. Zwingende
+Schutzvorschriften des Landes, in dem ein Verbraucher lebt, bleiben
+unberührt.
+
+======================================================================
+ENGLISH
+======================================================================
+
+1. Terms
+
+"Studio" means the software iCOMpadre Studio and its documentation.
+"iCOMpadre" means a device which was placed on the market under this name
+by the copyright holder or by a dealer authorized by the copyright
+holder. "Your programs" means programs and projects you create with the
+Studio.
+
+2. Use with iCOMpadre
+
+The purchase of an iCOMpadre includes the right to use the Studio for this
+device, for an unlimited time and on any number of computers.
+Professional use is allowed unless section 6 requires a commercial
+license. This also applies to new versions of the Studio which
+are published under this license. There is no entitlement to new
+versions. If the device is passed on, this right passes to its new owner.
+
+3. Trying it without iCOMpadre
+
+You may try the Studio without a device free of charge to get to know it,
+including the online version of the copyright holder.
+
+4. Copies, changes and new blocks
+
+You may copy and change the Studio and extend it with your own blocks and
+radios for the use described in sections 2 and 3.
+
+You may pass on unchanged copies free of charge to other owners of an
+iCOMpadre if this license is included.
+
+You may
+ a) pass on changed versions and new blocks free of charge within your
+    private circle (family, friends, members of your radio club), but not
+    offer them publicly,
+ b) submit them to the copyright holder as a contribution under section
+    5. For this purpose you may also create a public copy (fork) on
+    GitHub.
+Passing them on or publishing them in any other way requires the written
+permission of the copyright holder.
+
+5. Contributions
+
+If you submit blocks or other changes to the copyright holder for
+inclusion in the Studio, you remain their author. You grant the copyright
+holder the non-exclusive, free, worldwide, perpetual, transferable and
+sublicensable right to use, change, publish and sell them in any form,
+also under other licenses. You confirm that you are entitled to do so.
+There is no entitlement to inclusion in the Studio.
+
+6. Commercial license
+
+A commercial license from the copyright holder is required for
+ a) companies and other organizations which use the Studio to connect
+    iCOMpadre with their own software or their own products, even if this
+    is only done internally,
+ b) anyone who builds the Studio, parts of it or changed versions into
+    other products or services, or ships it with them,
+ c) anyone who offers or adapts the Studio for devices other than
+    iCOMpadre,
+ d) anyone who sells the Studio, rents it out or otherwise offers it for
+    payment.
+Own software is software which the company develops itself or has
+developed for itself. Private users and radio clubs do not need a
+commercial license to connect their own software. Programs for iCOMpadre
+which are written without the Studio do not need one either, not even in
+companies. Reselling an iCOMpadre together with its SD card remains
+allowed.
+
+7. Your programs
+
+Your programs belong to you. You may use, pass on and sell them. This
+includes the Lua code which the Studio inserts into your programs.
+Section 6 a) is not affected by this.
+
+8. Third-party software
+
+Third-party components are covered by their own licenses, see
+LICENSES-THIRD-PARTY.txt. This license does not restrict the rights
+granted by them.
+
+9. End of the license
+
+If you violate this license, your rights end unless you remedy the
+violation within 30 days after being notified. Your programs are not
+affected.
+
+10. Warranty and liability
+
+Where the Studio is provided free of charge, it is provided without
+warranty. The Studio can control radios. You are responsible for checking
+your programs and for complying with the regulations for operating a
+radio. Liability for slight negligence is excluded, except for personal
+injury. Mandatory statutory rights, in particular those of consumers who
+buy an iCOMpadre, are not affected.
+
+11. Law
+
+Austrian law applies, excluding the UN Convention on Contracts for the
+International Sale of Goods. Mandatory consumer protection rules of the
+country in which a consumer lives are not affected.

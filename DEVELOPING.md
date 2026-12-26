@@ -3,6 +3,10 @@
 This guide is for people who want to extend the studio, especially by adding support for another radio.
 The user facing documentation lives in [docs/](docs/).
 
+## Contributing
+
+New blocks and radios are welcome as a [pull request](https://github.com/bytebang/iCOMpadre-studio/pulls). You remain the author of your contribution and allow its use in the studio, including the commercial licenses of it, see section 5 of the [license](sdcard/LICENSE.txt).
+
 ## Design constraints
 
 * The studio is served by iCOMpadre from its SD card, so it has to work **completely offline**: no CDNs, no web fonts, no online services.
